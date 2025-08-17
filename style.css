@@ -1,0 +1,128 @@
+  /* Header styled like Project Euler */
+#header {
+    background: #f0e6d2;       /* light tan like Euler */
+    border: 1px solid #ccc;
+    padding: 15px 20px;
+    margin-bottom: 25px;
+    
+    display: flex;             /* align items side by side */
+    align-items: center;       /* vertical alignment */
+    justify-content: center;   /* center whole group */
+    gap: 15px;                 /* space between logo and text */
+  }
+  
+  #header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    letter-spacing: 1px;
+  }
+  
+  #logo {
+    height: 40px;              /* adjust size */
+    width: auto;
+  }
+  
+  /* Header styled like Project Euler */
+
+  #header {
+    background: #f0e6d2;       /* light tan like Euler */
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 25px;
+    text-align: center;
+  }
+  
+  #header h1 {
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+    color: #222;
+    letter-spacing: 1px;
+  }
+  
+body {
+    font-family: "Georgia", "Times New Roman", serif;
+    background: #fdfdfd;
+    color: #333;
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+    line-height: 1.6;
+  }
+  
+  h2 {
+    font-size: 20px;
+    font-weight: bold;
+    margin-top: 30px;
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 5px;
+    color: #444;
+  }
+  
+  .upload-box {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f4f4f4;
+    border: 1px solid #ddd;
+  }
+  
+  input[type="file"] {
+    margin-right: 10px;
+  }
+  
+  button {
+    font-family: inherit;
+    font-size: 14px;
+    padding: 3px 8px;
+    border: 1px solid #aaa;
+    background: #eee;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background: #ddd;
+  }
+  
+  .file-pane {
+    margin-top: 15px;
+    padding: 10px;
+    background: #fafafa;
+    border: 1px solid #ddd;
+  }
+  
+  .file-item {
+    margin: 6px 0;
+  }
+  
+  .file-item strong {
+    color: #000;
+  }
+  
+  .file-actions {
+    margin-left: 10px;
+    font-size: 14px;
+  }
+  
+  .file-actions a {
+    color: #0645ad;
+    text-decoration: underline;
+    margin-right: 8px;
+  }
+  
+  .file-actions a:hover {
+    color: #00008b;
+  }
+  
+  .file-actions button {
+    font-size: 12px;
+    padding: 2px 6px;
+    border: 1px solid #aaa;
+    background: #f4f4f4;
+  }
+  
+  .file-actions button:hover {
+    background: #e0e0e0;
+  }
+  
