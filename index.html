@@ -31,57 +31,50 @@
     </table>
   </div>
 
-  <script>
-    window.onload = loadFiles;
+<script>
+  const fileList = document.getElementById("fileList");
 
-    function saveFile() {
-      let fileInput = document.getElementById('fileInput');
-      if (fileInput.files.length === 0) return alert("Choose a file first!");
-      let file = fileInput.files[0];
+  async function saveFile() {
+    let fileInput = document.getElementById('fileInput');
+    if (!fileInput.files.length) return alert("Choose a file first!");
+    let file = fileInput.files[0];
 
-      let reader = new FileReader();
-      reader.onload = function(e) {
-        let files = JSON.parse(localStorage.getItem("files") || "[]");
+    // Prepare form data for File.io
+    let form = new FormData();
+    form.append("file", file);
 
-        files.push({
-          name: file.name,
-          size: (file.size / 1024).toFixed(2) + " KB",
-          date: new Date().toLocaleString(),
-          data: e.target.result
-        });
-
-        localStorage.setItem("files", JSON.stringify(files));
-        loadFiles();
-      };
-      reader.readAsDataURL(file);
-    }
-
-    function loadFiles() {
-      let fileList = document.getElementById("fileList");
-      fileList.innerHTML = "";
-      let files = JSON.parse(localStorage.getItem("files") || "[]");
-
-      files.forEach((file, index) => {
-        let row = document.createElement("tr");
-        row.innerHTML = `
-          <td>${file.name}</td>
-          <td>${file.size}</td>
-          <td>${file.date}</td>
-          <td>
-            <a href="${file.data}" download="${file.name}">Download</a>
-            <button onclick="deleteFile(${index})">Delete</button>
-          </td>
-        `;
-        fileList.appendChild(row);
+    try {
+      const res = await fetch("https://file.io/?expires=never", {
+        method: "POST",
+        body: form
       });
-    }
+      const data = await res.json();
+      if (!data.success) return alert("Upload failed");
 
-    function deleteFile(index) {
-      let files = JSON.parse(localStorage.getItem("files") || "[]");
-      files.splice(index, 1);
-      localStorage.setItem("files", JSON.stringify(files));
-      loadFiles();
+      // Add the uploaded file info to the table
+      const row = document.createElement("tr");
+      row.innerHTML = `
+        <td>${file.name}</td>
+        <td>${(file.size/1024).toFixed(2)} KB</td>
+        <td>${new Date().toLocaleString()}</td>
+        <td>
+          <a href="${data.link}" target="_blank">Download</a>
+        </td>
+      `;
+      fileList.prepend(row);
+
+    } catch (err) {
+      console.error(err);
+      alert("Upload failed");
     }
-  </script>
+  }
+
+  // Clear table on load
+  window.onload = () => {
+    fileList.innerHTML = "";
+  };
+</script>
+
 </body>
 </html>
+
