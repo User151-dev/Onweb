@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>File Saver (Local)</title>
+  <title>Onweb - File Saver</title>
   <link rel="stylesheet" href="style.css"> <!-- Import CSS -->
   <div id="header">
     <img src="internet.png" alt="Onweb Logo" id="logo">
@@ -31,50 +31,65 @@
     </table>
   </div>
 
-<script>
-  const fileList = document.getElementById("fileList");
+  <script>
+    const fileList = document.getElementById("fileList");
 
-  async function saveFile() {
-    let fileInput = document.getElementById('fileInput');
-    if (!fileInput.files.length) return alert("Choose a file first!");
-    let file = fileInput.files[0];
+    // Store uploaded files in memory during session
+    let uploadedFiles = [];
 
-    // Prepare form data for File.io
-    let form = new FormData();
-    form.append("file", file);
+    async function saveFile() {
+      const fileInput = document.getElementById('fileInput');
+      if (fileInput.files.length === 0) return alert("Choose a file first!");
+      const file = fileInput.files[0];
 
-    try {
-      const res = await fetch("https://file.io/?expires=never", {
-        method: "POST",
-        body: form
-      });
-      const data = await res.json();
-      if (!data.success) return alert("Upload failed");
+      const formData = new FormData();
+      formData.append("file", file);
 
-      // Add the uploaded file info to the table
-      const row = document.createElement("tr");
-      row.innerHTML = `
-        <td>${file.name}</td>
-        <td>${(file.size/1024).toFixed(2)} KB</td>
-        <td>${new Date().toLocaleString()}</td>
-        <td>
-          <a href="${data.link}" target="_blank">Download</a>
-        </td>
-      `;
-      fileList.prepend(row);
+      try {
+        // Upload file to File.io (expires in 1 week)
+        const res = await fetch("https://file.io/?expires=1w", {
+          method: "POST",
+          body: formData
+        });
+        const data = await res.json();
+        if (!data.success) return alert("Upload failed");
 
-    } catch (err) {
-      console.error(err);
-      alert("Upload failed");
+        // Save info in uploadedFiles array
+        const fileData = {
+          name: file.name,
+          size: (file.size / 1024).toFixed(2) + " KB",
+          date: new Date().toLocaleString(),
+          url: data.link
+        };
+        uploadedFiles.unshift(fileData); // newest first
+        loadFiles();
+      } catch (err) {
+        console.error(err);
+        alert("Upload failed");
+      }
     }
-  }
 
-  // Clear table on load
-  window.onload = () => {
-    fileList.innerHTML = "";
-  };
-</script>
+    function loadFiles() {
+      fileList.innerHTML = "";
+      uploadedFiles.forEach((file, index) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+          <td>${file.name}</td>
+          <td>${file.size}</td>
+          <td>${file.date}</td>
+          <td>
+            <a href="${file.url}" target="_blank">Download</a>
+            <button onclick="deleteFile(${index})">Delete</button>
+          </td>
+        `;
+        fileList.appendChild(row);
+      });
+    }
 
+    function deleteFile(index) {
+      uploadedFiles.splice(index, 1);
+      loadFiles();
+    }
+  </script>
 </body>
 </html>
-
